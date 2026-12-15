@@ -1,5 +1,7 @@
 # 文本阅读器
 
+在线地址：<https://xllll67.github.io/text-reader/>
+
 一个纯静态（可放 GitHub Pages）的文本阅读器：
 
 - 左侧贴边的可折叠目录栏，目录随滚动高亮；
@@ -49,6 +51,8 @@ order: 1
 - TXT 自动识别 UTF-8 / GB18030 / UTF-16，并按「第一章」「第 1 节」「Chapter 1」等行自动分章。
 
 ## 部署到 GitHub Pages
+
+本仓库已启用 GitHub Actions 部署：推送到 `main` 后会自动发布到 <https://xllll67.github.io/text-reader/>。新仓库可按下面步骤操作：
 
 1. 在 GitHub 新建一个公开仓库（例如 `text-reader`），把本目录所有文件上传上去，保持目录结构不变。
 2. 打开仓库 `Settings → Pages`，把 `Build and deployment → Source` 设为 **GitHub Actions**。
