@@ -1,4 +1,4 @@
-const CACHE = 'text-reader-v2';
+const CACHE = 'text-reader-v3';
 const CORE = [
   './',
   './index.html',

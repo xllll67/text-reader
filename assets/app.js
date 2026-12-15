@@ -53,6 +53,8 @@
 
   function bindEvents() {
     document.addEventListener('click', onDocClick);
+    document.addEventListener('input', onAAInput);
+    document.addEventListener('change', onAAChange);
     window.addEventListener('hashchange', onRoute);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', function () {
@@ -75,6 +77,13 @@
         goBook(card.getAttribute('data-id'));
       }
     });
+    document.addEventListener('keydown', function (ev) {
+      var el = ev.target;
+      if (ev.key === 'Enter' && el && el.matches && el.matches('#aa input[data-set]')) {
+        ev.preventDefault();
+        commitNumber(el);
+      }
+    });
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js').catch(function (err) { console.warn('SW:', err); });
@@ -86,21 +95,9 @@
     var t = ev.target;
     if (!t || !t.closest) return;
 
-    var grp = t.closest('#aa [data-grp]');
-    if (grp) {
-      if (window.ATYPO) window.ATYPO.set(grp.getAttribute('data-grp'), grp.getAttribute('data-v'));
-      if (window.__markAA) window.__markAA();
-      return;
-    }
     var pal = t.closest('#aa [data-pal]');
     if (pal) {
       if (window.ATYPO) window.ATYPO.setPal(pal.getAttribute('data-pal'));
-      if (window.__markAA) window.__markAA();
-      return;
-    }
-    var font = t.closest('#aa [data-font]');
-    if (font) {
-      if (window.ATYPO) window.ATYPO.set('font', font.getAttribute('data-font'));
       if (window.__markAA) window.__markAA();
       return;
     }
@@ -158,6 +155,49 @@
     els.aa.classList.remove('open');
     var btn = $('[data-act="aa"]');
     if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function formatNum(v) {
+    var n = parseFloat(v);
+    return isFinite(n) ? String(Math.round(n * 1000) / 1000) : '';
+  }
+
+  function onAAInput(ev) {
+    var inp = ev.target;
+    if (!inp || !inp.matches || !inp.matches('#aa input[data-set]') || !window.ATYPO) return;
+    var v = parseFloat(inp.value);
+    if (!isFinite(v)) return;
+    var min = parseFloat(inp.getAttribute('min'));
+    var max = parseFloat(inp.getAttribute('max'));
+    if ((isFinite(min) && v < min) || (isFinite(max) && v > max)) return;
+    v = Math.round(v * 1000) / 1000;
+    window.ATYPO.set(inp.getAttribute('data-set'), String(v));
+    if (window.__markAA) window.__markAA();
+  }
+
+  function commitNumber(inp) {
+    if (!inp || !window.ATYPO) return;
+    var k = inp.getAttribute('data-set');
+    var v = parseFloat(inp.value);
+    if (!isFinite(v)) { inp.value = formatNum(window.ATYPO.get(k)); return; }
+    var min = parseFloat(inp.getAttribute('min'));
+    var max = parseFloat(inp.getAttribute('max'));
+    if (isFinite(min) && v < min) v = min;
+    if (isFinite(max) && v > max) v = max;
+    v = Math.round(v * 1000) / 1000;
+    window.ATYPO.set(k, String(v));
+    inp.value = formatNum(window.ATYPO.get(k));
+    if (window.__markAA) window.__markAA();
+  }
+
+  function onAAChange(ev) {
+    var t = ev.target;
+    if (!t || !t.matches) return;
+    if (t.matches('#aa input[data-set]')) { commitNumber(t); return; }
+    if (t.matches('#aa select[data-font-select]') && window.ATYPO) {
+      window.ATYPO.set('font', t.value);
+      if (window.__markAA) window.__markAA();
+    }
   }
 
   function setSideCollapsed(v) {
@@ -838,25 +878,18 @@
     } catch (e) { return ''; }
   }
 
-  window.__markAA = function () {
+  window.__markAA = function (force) {
     var p = els.aa || $('#aa');
     if (!p || !window.ATYPO) return;
-    var pr = window.ATYPO.prof();
-    $$('.segs[data-prof]', p).forEach(function (s) {
-      s.classList.toggle('on', s.getAttribute('data-prof') === pr);
-    });
     var root = document.documentElement;
     $$('[data-pal]', p).forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-pal') === root.dataset.pal);
     });
-    $$('[data-font]', p).forEach(function (b) {
-      b.classList.toggle('on', b.getAttribute('data-font') === root.dataset.font);
-    });
-    $$('.segs.on [data-grp]', p).forEach(function (b) {
-      var g = b.getAttribute('data-grp');
-      var v = parseFloat(b.getAttribute('data-v'));
-      var cur = parseFloat(window.ATYPO.get(g));
-      b.classList.toggle('on', !isNaN(v) && !isNaN(cur) && Math.abs(cur - v) < 0.001);
+    var sel = $('select[data-font-select]', p);
+    if (sel) sel.value = root.dataset.font;
+    $$('input[data-set]', p).forEach(function (inp) {
+      if (!force && document.activeElement === inp) return;
+      inp.value = formatNum(window.ATYPO.get(inp.getAttribute('data-set')));
     });
   };
 })();
