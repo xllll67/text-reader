@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>文本阅读器</title>
+<meta name="theme-color" content="#faf8f3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+(function(){var r=document.documentElement,K='LPAP_',MQ=matchMedia('(min-width:981px)');
+var DEF={d:{font:'serif',fs:'19',lh:'1.75',ls:'0.01',ps:'0.8'},m:{font:'serif',fs:'18',lh:'1.8',ls:'0',ps:'0.8'}};
+function prof(){return MQ.matches?'d':'m';}
+function S(k,v){try{if(arguments.length<2)return localStorage.getItem(k);localStorage.setItem(k,v);return v;}catch(e){return null;}}
+if(S(K+'m_fs')===null){['font','fs','lh','ls','ps'].forEach(function(k){var v=S(K+k);if(v!==null)S(K+'m_'+k,v);});}
+function get(k){var v=S(K+prof()+'_'+k);return v===null?DEF[prof()][k]:v;}
+function css(k,v){if(k==='fs')r.style.setProperty('--fs',v+'px');else if(k==='lh')r.style.setProperty('--lh',v);else r.style.setProperty('--'+k,v+'em');}
+function set(k,v){S(K+prof()+'_'+k,v);if(k==='font')r.dataset.font=v;else css(k,v);}
+function setPal(v){S(K+'pal',v);r.dataset.pal=v;}
+function apply(){var p=prof();r.dataset.prof=p;['fs','lh','ls','ps'].forEach(function(k){css(k,get(k));});r.dataset.font=get('font');r.dataset.pal=S(K+'pal')||'mihuang';}
+apply();
+function onMq(){apply();if(window.__markAA)window.__markAA();}
+if(MQ.addEventListener)MQ.addEventListener('change',onMq);else if(MQ.addListener)MQ.addListener(onMq);
+window.ATYPO={get:get,set:set,setPal:setPal,apply:apply,prof:prof};})();
+</script>
+<script>
+MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEscapes:true},
+svg:{fontCache:'global'},options:{enableMenu:false,skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script src="vendor/mathjax/tex-svg.js" onerror="(function(){var d=document.getElementById('mathwarn');if(d)d.style.display='block';var s=document.createElement('script');s.src='https://unpkg.com/mathjax@3/es5/tex-svg.js';s.onerror=function(){if(d)d.style.display='block'};document.head.appendChild(s);})()"></script>
+<script src="vendor/markdown-it.min.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body id="top">
+<div id="bar"></div>
+
+<div id="reader-view">
+  <aside id="side" aria-label="侧边导航">
+    <div class="side-head">
+      <span class="brand">文本阅读器</span>
+      <button class="tool" data-act="shelf" title="打开书架">书架</button>
+      <button class="tool" data-act="collapse" title="折叠侧栏" aria-label="折叠侧栏">«</button>
+    </div>
+    <button class="curbook" id="curbook" data-act="shelf" title="切换书籍">
+      <span class="cb-label">当前阅读</span>
+      <span class="cb-title" id="curbook-title">—</span>
+    </button>
+    <div class="side-h">目录</div>
+    <nav id="sidenav"></nav>
+  </aside>
+
+  <div id="stage">
+    <div class="top">
+      <button class="tool expand-btn" data-act="expand" title="展开侧栏" aria-label="展开侧栏">☰</button>
+      <button class="tool mob-only" data-act="drawer" title="目录">目录</button>
+      <span class="ttl" id="top-title">文本阅读器</span>
+      <div class="top-actions">
+        <button class="tool mob-only" data-act="shelf" title="书架">书架</button>
+        <button class="tool" data-act="aa" aria-expanded="false" title="字体与背景">Aa</button>
+      </div>
+      <div id="aa"><div class="aa-dev"><span data-pd>电脑端 · 窗口 ≥ 981px</span><span data-pm>手机 / 平板 · 窗口 ≤ 980px</span></div><div class="aa-h">背景</div><div class="sws"><button class="sw" data-pal="mihuang" style="--sb:#faf8f3;--sf:#221f1c"><i>文</i><em>米黄</em></button><button class="sw" data-pal="niupi" style="--sb:#e8dcc4;--sf:#2b2318"><i>文</i><em>牛皮浅</em></button><button class="sw" data-pal="niupi2" style="--sb:#c4b395;--sf:#2b2318"><i>文</i><em>牛皮深</em></button><button class="sw" data-pal="green" style="--sb:#d1edd1;--sf:#1e2e1e"><i>文</i><em>浅绿</em></button><button class="sw" data-pal="blue" style="--sb:#cad9e8;--sf:#1a2532"><i>文</i><em>浅蓝</em></button><button class="sw" data-pal="night" style="--sb:#0a0a0a;--sf:#cecece"><i>文</i><em>夜间</em></button></div><div class="aa-h">字号</div><div class="segs" data-prof="d"><button class="sg" data-grp="fs" data-v="16">16</button><button class="sg" data-grp="fs" data-v="17">17</button><button class="sg" data-grp="fs" data-v="18">18</button><button class="sg" data-grp="fs" data-v="19">19</button><button class="sg" data-grp="fs" data-v="20">20</button><button class="sg" data-grp="fs" data-v="21">21</button><button class="sg" data-grp="fs" data-v="22">22</button><button class="sg" data-grp="fs" data-v="24">24</button></div><div class="segs on" data-prof="m"><button class="sg" data-grp="fs" data-v="14">14</button><button class="sg" data-grp="fs" data-v="16">16</button><button class="sg" data-grp="fs" data-v="18">18</button><button class="sg" data-grp="fs" data-v="20">20</button><button class="sg" data-grp="fs" data-v="22">22</button><button class="sg" data-grp="fs" data-v="24">24</button><button class="sg" data-grp="fs" data-v="26">26</button><button class="sg" data-grp="fs" data-v="28">28</button></div><div class="aa-h">行距</div><div class="segs" data-prof="d"><button class="sg" data-grp="lh" data-v="1.65">1.65</button><button class="sg" data-grp="lh" data-v="1.75">1.75</button><button class="sg" data-grp="lh" data-v="1.85">1.85</button></div><div class="segs on" data-prof="m"><button class="sg" data-grp="lh" data-v="1.6">1.6</button><button class="sg" data-grp="lh" data-v="1.8">1.8</button><button class="sg" data-grp="lh" data-v="2.0">2.0</button></div><div class="aa-h">字距</div><div class="segs" data-prof="d"><button class="sg" data-grp="ls" data-v="0">无</button><button class="sg" data-grp="ls" data-v="0.01">微</button><button class="sg" data-grp="ls" data-v="0.02">宽</button></div><div class="segs on" data-prof="m"><button class="sg" data-grp="ls" data-v="0">无</button><button class="sg" data-grp="ls" data-v="0.03">微</button><button class="sg" data-grp="ls" data-v="0.06">宽</button></div><div class="aa-h">段距</div><div class="segs" data-prof="d"><button class="sg" data-grp="ps" data-v="0.6">紧</button><button class="sg" data-grp="ps" data-v="0.8">中</button><button class="sg" data-grp="ps" data-v="1.0">松</button></div><div class="segs on" data-prof="m"><button class="sg" data-grp="ps" data-v="0.5">紧</button><button class="sg" data-grp="ps" data-v="0.8">中</button><button class="sg" data-grp="ps" data-v="1.1">松</button></div><div class="aa-h">字体</div><div class="segs"><button class="sg" data-font="serif">宋体</button><button class="sg" data-font="sans">黑体</button><button class="sg" data-font="kai">楷体</button><button class="sg" data-font="sys">系统</button></div></div>
+    </div>
+    <div id="mathwarn">公式未能渲染（离线或脚本被拦截）：页面会退回显示 $…$ 源码。重新联网后刷新即可。</div>
+    <main id="content"><p class="loading">正在载入…</p></main>
+  </div>
+
+  <button id="toTop" data-act="top" title="回到顶部" aria-label="回到顶部">↑</button>
+
+  <div id="toc" aria-hidden="true">
+    <div class="toc-top">
+      <button class="tool" data-act="drawer-close">关闭</button>
+      <span class="drawer-title" id="drawer-title"></span>
+      <button class="tool" data-act="shelf">书架</button>
+    </div>
+    <div class="side-h">目录</div>
+    <nav id="tocnav"></nav>
+  </div>
+</div>
+
+<section id="shelf-view" hidden>
+  <div class="shelf-head">
+    <h1>书架</h1>
+    <div class="shelf-actions">
+      <button class="tool" data-act="shelf-refresh" title="重新扫描书单">刷新</button>
+      <button class="tool" data-act="back-read" id="back-read">返回阅读</button>
+    </div>
+  </div>
+  <p class="shelf-hint">把 <code>.md</code> / <code>.txt</code> / <code>.html</code> 文件放进 <code>books/</code> 目录，推送到仓库后会自动出现在这里。</p>
+  <div id="shelf-grid" class="shelf-grid"></div>
+  <div id="shelf-empty" class="shelf-empty" hidden>
+    <p>书架还是空的。</p>
+    <p class="muted">往 <code>books/</code> 目录放入 Markdown、TXT 或 HTML 文件后刷新即可。</p>
+  </div>
+</section>
+
+</body>
+</html>
