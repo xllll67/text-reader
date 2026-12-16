@@ -1,6 +1,6 @@
 {
-  "version": 1797407561,
-  "count": 2,
+  "version": 1797414537,
+  "count": 3,
   "books": [
     {
       "id": "survey.md",
@@ -23,6 +23,17 @@
       "chars": 1144,
       "mtime": 1797407383,
       "order": 99
+    },
+    {
+      "id": "阅读笔记.md",
+      "title": "阅读笔记",
+      "author": "未署名",
+      "type": "md",
+      "file": "books/阅读笔记.md",
+      "size": 4261,
+      "chars": 1447,
+      "mtime": 1797414536,
+      "order": 100
     }
   ]
 }
