@@ -21,7 +21,25 @@ python -m http.server 8765 --bind 127.0.0.1
 然后打开 <http://127.0.0.1:8765/>。Windows 下也可以直接双击 `preview.bat`。
 （不要直接双击 `index.html` 用 `file://` 打开，浏览器会拦截 `books.json` 的读取。）
 
-## 添加书籍
+## 一键发布（update.bat）
+
+把书稿（或一个装着书稿的目录）拖到仓库根目录的 `update.bat` 上，它会自动装书 → 重建书单 → 提交 → 推送，GitHub Actions 接着自动发布。等半分钟刷新线上页面就看到新书。
+
+```bat
+update.bat "C:\某处\新书稿.md"            新增一本书
+update.bat "C:\某处\旧书稿.md"            标题相同就地更新，书架不会出现重复
+update.bat "D:\我的文稿"                   一次发布目录下所有 md / txt / html
+update.bat "书稿.md" -Title "书名" -Author "作者" -Order 3
+update.bat "书稿.md" -DryRun               只装书和重建书单，不提交
+update.bat "书稿.md" -Watch                推送后等线上生效
+```
+
+- 自动补全元数据：书名取文件开头的一级标题（或 front matter），作者缺省「未署名」，`order` 缺省 100；
+- 只在 `assets/`、`index.html`、`sw.js` 等程序文件变化时才递增离线缓存版本号，纯书稿更新不会让读者重新下载程序；
+- 推送凭据存放在 Windows 凭据管理器（Git Credential Manager），登录过一次之后不必再授权；
+- 推送失败时本地提交仍然保留，重新运行一次即可。
+
+## 手动添加书籍
 
 把 `.md`、`.txt`、`.html` 文件放进 `books/`（支持子目录），重新运行 `python scripts/build_manifest.py`，刷新页面后书架自动出现新书。
 
@@ -71,6 +89,8 @@ vendor/                    markdown-it、DOMPurify、MathJax（本地化，离�
 manifest.webmanifest, sw.js, icons/   PWA 与离线缓存
 .github/workflows/deploy.yml         GitHub Actions 自动部署
 preview.bat                Windows 本地预览脚本
+update.bat                 一键发布（拖入书稿即上线）
+scripts/publish.ps1        发布脚本本体
 ```
 
 ## 字体与版式

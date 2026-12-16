@@ -1,0 +1,5 @@
+.publish-tmp/
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
