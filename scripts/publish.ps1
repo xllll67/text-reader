@@ -316,13 +316,12 @@ if ($needBump) {
 $titles = @()
 foreach ($r in $results) { if ($r.State -ne "未变化") { $titles += $r.Title } }
 if ($titles.Count -eq 0) {
-  $bookLabel = "内容微调"
+  $message = "chore: 更新脚本与文档"
 } elseif ($titles.Count -eq 1) {
-  $bookLabel = $titles[0]
+  $message = "content: " + $titles[0]
 } else {
-  $bookLabel = ($titles.Count.ToString() + " 本书")
+  $message = "content: " + $titles.Count.ToString() + " 本书更新"
 }
-$message = "content: " + $bookLabel
 
 Step "提交并推送"
 & $gitExe -C $Repo add -A 2>&1 | ForEach-Object { if ($_) { Info ([string]$_) } }
