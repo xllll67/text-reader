@@ -1,16 +1,16 @@
 {
-  "version": 1797306502,
+  "version": 1797406730,
   "count": 2,
   "books": [
     {
-      "id": "survey.html",
-      "title": "高比例变流器电力系统的稳定分析、状态估计与数据驱动建模：综述",
-      "author": "",
-      "type": "html",
-      "file": "books/survey.html",
-      "size": 368795,
-      "chars": 139234,
-      "mtime": 1797302244,
+      "id": "survey.md",
+      "title": "高比例变流器电力系统：稳定机理、状态感知与数据驱动建模综述",
+      "author": "综述",
+      "type": "md",
+      "file": "books/survey.md",
+      "size": 401355,
+      "chars": 166496,
+      "mtime": 1797406720,
       "order": 1
     },
     {

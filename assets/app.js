@@ -774,6 +774,41 @@
       wrap.appendChild(t);
     });
 
+    // 题注（**表 1　…** / **图 2　…**）与关键词行
+    root.querySelectorAll('p').forEach(function (p) {
+      var firstEl = null;
+      var textCount = 0;
+      Array.prototype.forEach.call(p.childNodes, function (n) {
+        if (n.nodeType === 1) { if (!firstEl) firstEl = n; }
+        else if (n.nodeType === 3 && n.nodeValue.trim()) textCount++;
+      });
+      if (!firstEl || firstEl.tagName !== 'STRONG') return;
+      var label = (firstEl.textContent || '').replace(/[\s\u3000]+/g, ' ').trim();
+      if (/^(关键词|关键字|Keywords?)\s*[:：]?$/i.test(label)) {
+        p.classList.add('kw');
+      } else if (textCount === 0 && !p.querySelector('strong ~ *') && /^(表|图|Table|Figure|Tab\.|Fig\.)\s*[\d一二三四五六七八九十]/.test(label)) {
+        p.classList.add('caption');
+      }
+    });
+
+    // 参考文献段落整体缩小为 .refs
+    var refHead = Array.prototype.filter.call(root.querySelectorAll('h2, h3'), function (h) {
+      var t = (h.textContent || '').replace(/[\s\u3000]+/g, ' ').trim();
+      return /^(参考文献|references|bibliography)$/i.test(t);
+    })[0];
+    if (refHead) {
+      var box = document.createElement('div');
+      box.className = 'refs';
+      var node = refHead.nextSibling;
+      refHead.parentNode.insertBefore(box, node);
+      while (node && !(node.nodeType === 1 && /^(H1|H2)$/.test(node.tagName))) {
+        var next = node.nextSibling;
+        box.appendChild(node);
+        node = next;
+      }
+      if (!box.childNodes.length) box.parentNode.removeChild(box);
+    }
+
     var used = {};
     var seq = 0;
     root.querySelectorAll('h1, h2, h3, h4').forEach(function (h) {

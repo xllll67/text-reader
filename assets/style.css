@@ -113,10 +113,14 @@ main table{width:100%;min-width:33rem;border-collapse:collapse;font-size:.84em;l
 main th,main td{padding:.52em .7em;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 main th{background:var(--soft);font-weight:600;white-space:nowrap}
 main tr:last-child td{border-bottom:0}
+main .caption{font:600 .84em/1.55 var(--ui);color:var(--fg);text-align:center;letter-spacing:0;margin:1.6em 0 .55em;text-wrap:balance}
+main .caption+.table-wrap{margin-top:0}
+main .table-wrap+.caption,main table+.caption{margin-top:.9em}
 main .refs{font-size:.86em;line-height:1.65;color:var(--muted)}
 main .refs p{font-size:1em;line-height:1.7;letter-spacing:0;margin:0 0 .55em;text-align:left}
 main .refs code{font-size:.86em}
-main .kw{font-size:.88em;line-height:1.65;color:var(--muted)}
+main .kw{font-size:.88em;line-height:1.7;color:var(--muted);text-align:left}
+main .kw strong{color:var(--fg)}
 mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
 mjx-container[display="true"]{margin:.8em 0!important}
 main .toc-empty{display:none}
