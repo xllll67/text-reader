@@ -1,4 +1,4 @@
-const CACHE = 'text-reader-v4';
+const CACHE = 'text-reader-v5';
 const CORE = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const CORE = [
   './vendor/markdown-it.min.js',
   './vendor/purify.min.js',
   './vendor/mathjax/tex-svg.js',
+  './vendor/mathjax/input/tex/extensions/boldsymbol.js',
   './manifest.webmanifest',
   './icons/icon-192.png'
 ];
